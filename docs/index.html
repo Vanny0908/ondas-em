@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulador interactivo de reflexión y transmisión de ondas electromagnéticas.">
+  <title>Ondas EM · Reflexión y transmisión</title>
+  <link rel="stylesheet" href="./estilos.css">
+  <script defer src="./fresnel.js"></script>
+  <script defer src="./simulador.js"></script>
+</head>
+<body>
+  <header class="cabecera contenedor">
+    <div>
+      <p class="marca">Ondas EM</p>
+      <h1>Reflexión y transmisión</h1>
+      <p class="subtitulo">Ondas electromagnéticas en la interfaz entre dos medios</p>
+    </div>
+    <button id="ver-formulas" type="button" aria-expanded="false" aria-controls="formulas">Ver fórmulas</button>
+  </header>
+
+  <main class="contenedor laboratorio">
+    <section class="parametros tarjeta" aria-labelledby="titulo-parametros">
+      <div class="encabezado-panel">
+        <h2 id="titulo-parametros">Parámetros</h2>
+        <button id="restablecer" class="texto-boton" type="button">Restablecer</button>
+      </div>
+      <label for="experimento">Experimento</label>
+      <select id="experimento"></select>
+      <div class="indices">
+        <div><label for="n1">Medio 1 · n₁</label><input id="n1" inputmode="decimal" value="1,00"></div>
+        <div><label for="n2">Medio 2 · n₂</label><input id="n2" inputmode="decimal" value="1,50"></div>
+      </div>
+      <label for="angulo">Ángulo de incidencia (°)</label>
+      <input id="angulo" inputmode="decimal" value="35,00">
+      <input id="deslizador" type="range" min="0" max="89.9" step="0.01" value="35" aria-label="Ángulo de incidencia">
+      <div class="extremos" aria-hidden="true"><span>0°</span><span>89,9°</span></div>
+      <label for="polarizacion">Polarización</label>
+      <select id="polarizacion">
+        <option value="sin">Sin polarizar</option>
+        <option value="s">s · TE</option>
+        <option value="p">p · TM</option>
+      </select>
+      <div class="opciones">
+        <label><input id="espejo" type="checkbox"> Usar espejo ideal</label>
+        <label><input id="animacion" type="checkbox" checked> Animar frentes de onda</label>
+      </div>
+    </section>
+
+    <section class="resultados" aria-label="Resultados">
+      <dl class="indicadores">
+        <div class="tarjeta"><dt>Potencia reflejada · R</dt><dd id="r" class="r">—</dd></div>
+        <div class="tarjeta"><dt>Potencia transmitida · T</dt><dd id="t" class="t">—</dd></div>
+        <div class="tarjeta"><dt>Ángulo transmitido</dt><dd id="angulo-t">—</dd></div>
+      </dl>
+      <div id="vistas" class="vistas">
+        <div class="visuales">
+          <section class="grafico diagrama">
+            <div class="encabezado-panel">
+              <h2>Propagación en la interfaz</h2>
+              <div class="leyenda"><span class="li">Incidente</span><span class="lr">Reflejada</span><span class="lt">Transmitida</span></div>
+            </div>
+            <canvas id="rayos" role="img" aria-label="Diagrama de incidencia, reflexión y transmisión"></canvas>
+            <div class="medios"><span id="medio1"></span><span id="medio2"></span></div>
+          </section>
+          <section class="grafico curva">
+            <div class="encabezado-panel">
+              <h2>Potencia según el ángulo</h2>
+              <div class="leyenda"><span class="lr">R</span><span class="lt">T</span></div>
+            </div>
+            <canvas id="curvas" role="img" aria-label="Curvas de potencia. Puedes elegir el ángulo en la gráfica o con el deslizador."></canvas>
+            <p class="pie-grafico">Elige un ángulo en la gráfica o con el deslizador.</p>
+          </section>
+        </div>
+        <aside id="formulas" class="tarjeta formulas" aria-labelledby="titulo-formulas" hidden>
+          <div class="encabezado-panel">
+            <h2 id="titulo-formulas">Cálculo paso a paso</h2>
+            <button id="mover-formulas" class="texto-boton" type="button" aria-label="Mover fórmulas a la izquierda">←</button>
+          </div>
+          <div id="pasos"></div>
+        </aside>
+      </div>
+      <div class="resumen tarjeta">
+        <p id="angulos"></p>
+        <p id="explicacion"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="contenedor">Modelo de medios sin absorción y con permeabilidad magnética relativa igual a 1.</footer>
+</body>
+</html>
